@@ -3,7 +3,6 @@
 // ========================================
 // J2 UI — Button
 // ========================================
-
 .j2-btn {
     // ------------------------------------
     // Configuration
@@ -66,7 +65,26 @@
 
     &.is-loading {
         cursor: wait;
+        &::before {
+            content: '';
+            flex: none;
+            width: 1.4rem;
+            height: 1.4rem;
+            border: 2px solid currentColor;
+            border-inline-end-color: transparent;
+            border-radius: var(--j2-radius-full);
+            animation: j2-btn-spin .7s linear infinite;
+        }
     }
+    /*&.is-loading:disabled {
+        opacity: .85;
+        cursor: wait;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        &.is-loading::before {
+            animation: none;
+        }
+    }*/
 
     &[hidden] {
         display: none;
@@ -181,6 +199,13 @@
         &:focus-visible{
             outline-color: Highlight;
         }
+    }
+}
+
+
+@keyframes j2-btn-spin {
+    to {
+        transform: rotate(360deg);
     }
 }
 
