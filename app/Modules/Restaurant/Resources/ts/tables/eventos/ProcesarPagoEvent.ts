@@ -4,6 +4,7 @@ import { createCli } from "../cli";
 import { createCliDian } from "../cliDian";
 import { msjalertToast } from "../../appFunction";
 import { ProcesarPago, PaymentError, payData  } from "../orderApi";
+import { printAccount } from '../printAccount';
 
 
 const processPaymentButton = document.querySelector('#processPaymentButton') as HTMLElement;
