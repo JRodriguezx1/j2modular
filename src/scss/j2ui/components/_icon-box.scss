@@ -78,4 +78,11 @@
         --j2-icon-box-bg: var(--j2-color-rose-soft);
         --j2-icon-box-fg: var(--j2-color-rose);
     }
+
+    &--inverse {
+        --j2-icon-box-bg: rgba(255, 255, 255, .12);
+        --j2-icon-box-fg: var(--j2-color-on-critical);
+        border: 1px solid rgba(255, 255, 255, .55);
+
+    }
 }

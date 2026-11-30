@@ -145,6 +145,10 @@
         }
     }
 
+    &__eyebrow {
+        margin-bottom: var(--j2-space-1);
+    }
+
     // Sizes
     &--xs {
         --j2-dialog-width: 32rem;
@@ -178,6 +182,15 @@
     &--danger {
         --j2-dialog-accent: var(--j2-color-danger);
         --j2-dialog-accent-soft: var(--j2-color-danger-soft);
+    }
+
+    // Critical appearance
+    &--critical {
+        --j2-dialog-header-bg: var(--j2-gradient-critical);
+        --j2-dialog-title-fg: var(--j2-color-on-critical);
+        --j2-dialog-description-fg: var(--j2-color-on-critical);
+        --j2-dialog-accent: var(--j2-color-danger);
+
     }
 
     &--rose {

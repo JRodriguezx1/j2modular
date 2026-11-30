@@ -1,0 +1,87 @@
+// ========================================
+// J2 UI — Step List
+// ========================================
+
+.j2-step-list {
+
+    // Configuration
+    --j2-step-size: 2.8rem;
+    --j2-step-gap: var(--j2-space-3);
+    --j2-step-spacing: var(--j2-space-4);
+    --j2-step-line: var(--j2-color-border);
+
+    // Base
+    display: flex;
+    flex-direction: column;
+    gap: var(--j2-step-spacing);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: j2-step;
+
+    // Item
+    &__item {
+        --j2-step-bg: var(--j2-color-surface-hover);
+        --j2-step-fg: var(--j2-color-text-secondary);
+        position: relative;
+        display: grid;
+        grid-template-columns: var(--j2-step-size) minmax(0, 1fr);
+        align-items: start;
+        column-gap: var(--j2-step-gap);
+        counter-increment: j2-step;
+
+        // Connector
+        &:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            inset-inline-start: calc(var(--j2-step-size) / 2 - 1px);
+            top: calc(var(--j2-step-size) + .4rem);
+            bottom: calc(-1 * var(--j2-step-spacing) + .4rem);
+            width: 2px;
+            background: var(--j2-step-line);
+            pointer-events: none;
+        }
+
+        &[data-tone="primary"] {
+            --j2-step-bg: var(--j2-color-primary-tint);
+            --j2-step-fg: var(--j2-color-primary-hover);
+        }
+
+        &[data-tone="danger"] {
+            --j2-step-bg: var(--j2-color-danger);
+            --j2-step-fg: var(--j2-color-surface);
+        }
+
+    }
+
+    // Marker
+    &__marker {
+        display: grid;
+        place-items: center;
+        width: var(--j2-step-size);
+        height: var(--j2-step-size);
+        border-radius: var(--j2-radius-full);
+        background: var(--j2-step-bg);
+        color: var(--j2-step-fg);
+        font-size: var(--j2-font-label-size);
+        font-weight: var(--j2-font-label-weight);
+        line-height: 1;
+        &::before {
+            content: counter(j2-step);
+        }
+    }
+
+    // Content
+    &__content {
+        min-width: 0;
+    }
+
+    // Responsive
+    @media (max-width: 480px) {
+        --j2-step-size: 2.4rem;
+        --j2-step-gap: var(--j2-space-2);
+        --j2-step-spacing: var(--j2-space-3);
+
+    }
+
+}

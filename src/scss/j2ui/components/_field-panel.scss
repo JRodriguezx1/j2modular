@@ -1,0 +1,81 @@
+// ========================================
+// J2 UI — Field Panel
+// ========================================
+
+.j2-field-panel {
+
+    // Configuration
+    --j2-panel-bg: var(--j2-color-surface-soft);
+    --j2-panel-border: var(--j2-color-border);
+    --j2-panel-title-fg: var(--j2-color-text);
+    --j2-panel-padding: var(--j2-space-4);
+    --j2-panel-gap: var(--j2-space-3);
+
+    // Base
+    display: flex;
+    flex-direction: column;
+    gap: var(--j2-panel-gap);
+    min-width: 0;
+    padding: var(--j2-panel-padding);
+    background: var(--j2-panel-bg);
+    border: 1px solid var(--j2-panel-border);
+    border-radius: var(--j2-radius-xl);
+
+    // Header
+    &__header {
+        display: flex;
+        align-items: center;
+        gap: var(--j2-space-2);
+    }
+
+    &__heading {
+        flex: 1;
+        min-width: 0;
+    }
+
+    &__title {
+        margin: 0;
+        color: var(--j2-panel-title-fg);
+        font-size: var(--j2-font-body-size);
+        font-weight: var(--j2-font-label-weight);
+        line-height: var(--j2-font-body-line-height);
+        overflow-wrap: anywhere;
+    }
+
+    &__description {
+        margin: .2rem 0 0;
+        color: var(--j2-color-text-secondary);
+        font-size: var(--j2-font-caption-size);
+        font-weight: var(--j2-font-caption-weight);
+        line-height: var(--j2-font-caption-line-height);
+        overflow-wrap: anywhere;
+    }
+
+    // Body
+    &__body {
+        min-width: 0;
+    }
+
+    // Semantic variants
+    &[data-tone="primary"] {
+        --j2-panel-bg: var(--j2-color-primary-soft);
+        --j2-panel-border: var(--j2-color-primary-border);
+    }
+
+    &[data-tone="danger"] {
+        --j2-panel-bg: var(--j2-color-danger-soft);
+        --j2-panel-border: var(--j2-color-danger-border);
+        --j2-panel-title-fg: var(--j2-color-danger-hover);
+    }
+
+    // Density
+    &--compact {
+        --j2-panel-padding: var(--j2-space-3);
+        --j2-panel-gap: var(--j2-space-2);
+    }
+
+    &[hidden] {
+        display: none;
+    }
+
+}
