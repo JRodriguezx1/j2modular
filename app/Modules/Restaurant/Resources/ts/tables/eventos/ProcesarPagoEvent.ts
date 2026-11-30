@@ -4,6 +4,7 @@ import { createCli } from "../cli";
 import { createCliDian } from "../cliDian";
 import { msjalertToast } from "../../appFunction";
 import { ProcesarPago, PaymentError, payData  } from "../orderApi";
+import { printAccount } from '../printAccount';
 
 
 const processPaymentButton = document.querySelector('#processPaymentButton') as HTMLElement;
@@ -14,7 +15,6 @@ const btnPagar = document.getElementById('btnPagar') as HTMLInputElement;
 const botonAgregarMedioPago = document.querySelector('#btnTogglePaymentMethods') as HTMLElement|null;
 const acordeonMediosPago = document.querySelector('#first') as HTMLInputElement|null;
 const mediospago = document.querySelectorAll<HTMLInputElement>('.mediopago');
-const imprimir = document.querySelector('input[name="imprimir"]:checked') as HTMLInputElement;
 //const interes = document.querySelector('#interes') as HTMLSelectElement;
 //const abonoinicial = (document.querySelector('#abonoinicial') as HTMLInputElement);
 //const cantidadcuotas = (document.querySelector('#cantidadcuotas') as HTMLInputElement);
@@ -171,8 +171,18 @@ export function registerProcesarPagoEvents(getActiveOrder: () => ActiveOrder|nul
         const orden = getActiveOrder();
         let paymentConfirmed = false;
         let locked = false;
+
+        // Datos exclusivos de este intento de cobro.
+        let shouldPrint = false;
+        let paidResult: payData | null = null;
+        let pdfWindow: Window | null = null;
         try{
             const datos = prepararDatosCobro(orden); // Este callback ya utiliza getEditableOrder().
+            // Leer la opción actual antes de limpiar el modal.
+            shouldPrint = miDialogoFacturar.querySelector<HTMLInputElement>('input[name="imprimir"]:checked')?.value === '1';
+            // Reservar la pestaña. Abrirla después de esperar al backend puede ser bloqueado por el navegador.
+            if(shouldPrint)pdfWindow = window.open('about:blank', '_blank');
+
             processingPayment = true;
             btnPagar.disabled = true;
             // Bloquear campos y cierre del modal.
@@ -181,7 +191,7 @@ export function registerProcesarPagoEvents(getActiveOrder: () => ActiveOrder|nul
             // Bloquear productos, clientes y cambios de mesa.
             setSavingOrder(true);
             locked = true;
-            const result = await ProcesarPago(datos);
+            paidResult = await ProcesarPago(datos);
             // A partir de aquí, cualquier fallo es de actualización visual: el servidor ya confirmó el cobro.
             paymentConfirmed = true;
             // La cuenta ya fue cobrada. Mientras conectamos la limpieza del workspace, impedir otro cobro usando el resumen anterior.
@@ -190,8 +200,8 @@ export function registerProcesarPagoEvents(getActiveOrder: () => ActiveOrder|nul
             miDialogoFacturar.close();
             resetPaymentModal();
             // Limpiar la cuenta y consultar el estado actual de las mesas.
-            finishPaidAccount(result);
-            console.log('Resultado del cobro:', result);
+            finishPaidAccount(paidResult);
+            console.log('Resultado del cobro:', paidResult);
             msjalertToast('success', 'Cobro realizado', 'El cobro se completó correctamente.');
         }catch(error){
             if(paymentConfirmed){
@@ -210,7 +220,21 @@ export function registerProcesarPagoEvents(getActiveOrder: () => ActiveOrder|nul
             btnPagar.disabled = false;
             miDialogoFacturar.inert = false;
             miDialogoFacturar.removeAttribute('aria-busy');
+            // No mostrar un comprobante si no recibimos confirmación del cobro.
+            if(!paymentConfirmed && pdfWindow && !pdfWindow.closed)pdfWindow.close();
         }
+
+        // El cobro ya terminó y los bloqueos de la interfaz fueron liberados.
+        if(shouldPrint && paidResult !== null){
+            // Un fallo aquí pertenece a la impresión; el pago ya está confirmado.
+            try{
+                await printAccount(paidResult, pdfWindow);
+            }catch(error){
+                console.error('No se pudo confirmar la impresión:', error);
+                msjalertToast('warning', 'Cobro realizado', `No se pudo confirmar el envío del ticket de la factura ${paidResult.idfactura}. Comprueba si se imprimió; si necesitas reimprimir, busca la factura en Caja. No vuelvas a cobrar.`);
+            }
+        }
+
     });
 }
 
