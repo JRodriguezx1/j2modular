@@ -377,6 +377,8 @@
 <!-- MODAL DESCUENTO -->
 <?php include __DIR__. "/../../shared/modalDescuento.php"; ?>
 <!-- MODAL ELMINAR ITEM -->
-<?php include __DIR__. "/../../shared/modalEliminarItem.php"; ?>
+<?php //include __DIR__. "/../../shared/modalEliminarItem.php"; ?>
+<!-- MODAL ELMINAR ITEM -->
+<?php include __DIR__. "/../../shared/modalAnularConsumo.php"; ?>
 <!-- MODAL ELMINAR ITEM -->
 <?php include __DIR__. "/../../shared/modalConfirmar.php"; ?>
