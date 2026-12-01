@@ -474,13 +474,13 @@ export function registerProductEvents({otrosProducts, productosGrid, cartContain
             return;
         }
 
-        //const nameProduct = miDialogoEliminarItem.querySelector<HTMLElement>('#productoNombreId');
-        //const quantityInput = miDialogoEliminarItem.querySelector<HTMLInputElement>('#productoQtyId');
-        //if(!nameProduct || !quantityInput)return;
+        const nameProduct = miDialogoEliminarItem.querySelector<HTMLElement>('#productoNombreId');
+        const quantityInput = miDialogoEliminarItem.querySelector<HTMLInputElement>('#productoQtyId');
+        if(!nameProduct || !quantityInput)return;
         
-        //nameProduct.textContent = item.nombreproducto;
-        //quantityInput.value = String(quantity);
-        //quantityInput.max = String(quantity);
+        nameProduct.textContent = item.nombreproducto;
+        quantityInput.value = String(quantity);
+        quantityInput.max = String(quantity);
         // Conservar los identificadores del producto mostrado en el modal.
         miDialogoEliminarItem.dataset.lineId = String(item.id);
         miDialogoEliminarItem.dataset.accountId = String(order.accountId);
@@ -492,8 +492,8 @@ export function registerProductEvents({otrosProducts, productosGrid, cartContain
 
         closePopover();
         miDialogoEliminarItem.showModal();
-        //quantityInput.focus();
-        //quantityInput.select();
+        quantityInput.focus();
+        quantityInput.select();
     });
 
 

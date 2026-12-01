@@ -9,15 +9,10 @@
 
             <div class="j2-dialog__heading">
                 <div class="j2-dialog__eyebrow">
-                    <span class="j2-badge j2-badge--sm uppercase" data-tone="danger">
-                        Acción irreversible
-                    </span>
-
+                    <span class="j2-badge j2-badge--sm uppercase" data-tone="danger">Acción irreversible</span>
                 </div>
                 <h2 id="j2VoidTitle" class="j2-dialog__title">Anular consumo</h2>
-                <p id="j2VoidDescription" class="j2-dialog__description">
-                    Esta acción no se puede deshacer.  Confirma cada dato.
-                </p>
+                <p id="j2VoidDescription" class="j2-dialog__description">Esta acción no se puede deshacer. Confirma cada dato.</p>
             </div>
         </header>
 
@@ -52,7 +47,8 @@
                                         </span>
 
                                         <div class="j2-segmented" role="radiogroup" aria-labelledby="j2ReturnStockLabel">
-                                            <label class="j2-segmented__option"> class="j2-segmented__input">
+                                            <label class="j2-segmented__option">
+                                                <input type="radio" name="devolverInventario" value="1" class="j2-segmented__input">
                                                 <span class="j2-segmented__text">
                                                     <i class="fa-solid fa-check j2-segmented__icon" aria-hidden="true"></i>
                                                     Sí
@@ -149,7 +145,7 @@
 
                         <div class="j2-context-card__content">
                             <p class="j2-context-card__meta"> Consumo seleccionado </p>
-                            <p id="productoAnulacion" class="j2-context-card__subject">Bi-Pro Vainilla 5kg</p>
+                            <p id="productoNombreId" class="j2-context-card__subject">Bi-Pro Vainilla 5kg</p>
                         </div>
                     </div>
 
@@ -158,13 +154,12 @@
                         <label for="cantidadAnulacion" class="j2-field__label">Cantidad a anular:</label>
                         <div class="w-j2-12 min-w-[8rem]">
                             <input
-                                id="cantidadAnulacion"
+                                id="productoQtyId"
                                 type="number"
-                                name="cantidad"
+                                inputmode="decimal"
                                 class="j2-input j2-input--sm text-center"
-                                min="1"
-                                step="1"
-                                value="1"
+                                min="0.01"
+                                step="0.01" 
                                 required
                             >
                         </div>
