@@ -78,7 +78,7 @@
                                 </header>
 
                                 <div class="j2-field-panel__body">
-                                    <textarea id="observacionEliminacion" name="observacionEliminacion" class="j2-textarea" rows="3" placeholder="Indique el motivo por el cual se anula el consumo." required></textarea>
+                                    <textarea id="observacionEliminacion" name="observacionEliminacion" class="j2-textarea" data-font-size="subtitle" rows="3" placeholder="Indique el motivo por el cual se anula el consumo." required></textarea>
                                 </div>
 
                             </div>

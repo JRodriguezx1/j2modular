@@ -72,7 +72,6 @@
 .j2-input, .j2-select, .j2-textarea {
     // Configuration
     --j2-control-bg: var(--j2-color-surface);
-    --j2-control-fg: var(--j2-color-text);
     --j2-control-border: var(--j2-color-border-control);
     --j2-control-accent: var(--j2-color-primary);
     --j2-control-ring: var(--j2-color-primary-focus-ring);
@@ -81,7 +80,13 @@
     --j2-control-radius: var(--j2-radius-xl);
     --j2-control-padding-x: var(--j2-space-3);
     --j2-control-padding-y: var(--j2-space-2);
+
+    // Typography configuration
+    --j2-control-fg: var(--j2-color-text);
     --j2-control-font-size: var(--j2-font-body-size);
+    --j2-control-font-weight: var(--j2-font-body-weight);
+    --j2-control-line-height: var(--j2-font-body-line-height);
+    --j2-control-placeholder-fg: var(--j2-color-text-subtle);
 
     // Base
     display: block;
@@ -96,14 +101,14 @@
     caret-color: var(--j2-control-accent);
     font-family: var(--j2-font-family);
     font-size: var(--j2-control-font-size);
-    font-weight: var(--j2-font-body-weight);
-    line-height: var(--j2-font-body-line-height, 1.5);
+    font-weight: var(--j2-control-font-weight);
+    line-height: var(--j2-control-line-height);
 
     transition: border-color 180ms ease, box-shadow 180ms ease;
 
     // Placeholder
     &::placeholder {
-        color: var(--j2-color-text-subtle);
+        color: var(--j2-control-placeholder-fg);
         opacity: 1;
     }
 
@@ -168,11 +173,50 @@
     @media (prefers-reduced-motion: reduce) {
         transition: none;
     }
-
     @media (forced-colors: active) {
         &:focus {
             outline-color: Highlight;
         }
+    }
+
+    // Typography size variants
+    @each $role in micro, caption, label, body, subtitle, title{
+        &[data-font-size="#{$role}"]{
+            --j2-control-font-size: var(--j2-font-#{$role}-size);
+        }
+    }
+
+    // Text tone variants
+    @each $tone in primary, success, warning, danger, info{
+        &[data-text-tone="#{$tone}"]{
+            --j2-control-fg: var(--j2-color-#{$tone});
+        }
+    }
+    &[data-text-tone="default"]{
+        --j2-control-fg: var(--j2-color-text);
+    }
+    &[data-text-tone="secondary"]{
+        --j2-control-fg: var(--j2-color-text-secondary);
+    }
+    &[data-text-tone="muted"]{
+        --j2-control-fg: var(--j2-color-text-muted);
+    }
+    &[data-text-tone="rose"]{
+        --j2-control-fg: var(--j2-color-rose-text);
+    }
+
+    // Font weight variants
+    &[data-font-weight="regular"] {
+        --j2-control-font-weight: 400;
+    }
+    &[data-font-weight="medium"] {
+        --j2-control-font-weight: 500;
+    }
+    &[data-font-weight="semibold"] {
+        --j2-control-font-weight: 600;
+    }
+    &[data-font-weight="bold"] {
+        --j2-control-font-weight: 700;
     }
 }
 
@@ -184,6 +228,27 @@
     font-variant-numeric: tabular-nums;
 }
 .j2-textarea {
-    min-height: 8rem;
+    // Configuration
+    --j2-textarea-min-height: 8rem;
+    // Base
+    min-height: var(--j2-textarea-min-height);
     resize: vertical;
+    // Sizes
+    &--sm {
+        --j2-textarea-min-height: 6.4rem;
+    }
+    &--md {
+        --j2-textarea-min-height: 8rem;
+    }
+    &--lg {
+        --j2-textarea-min-height: 12rem;
+    }
+    &--xl {
+        --j2-textarea-min-height: 16rem;
+    }
+
+    // Resize behavior
+    &--no-resize {
+        resize: none;
+    }
 }
