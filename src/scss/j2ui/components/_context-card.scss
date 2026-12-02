@@ -63,6 +63,10 @@
         --j2-context-padding: var(--j2-space-3);
         --j2-context-gap: var(--j2-space-2);
     }
+    &--compressed {
+        --j2-context-padding: var(--j2-space-2) var(--j2-space-3);
+        --j2-context-gap: var(--j2-space-2);
+    }
 
     &[hidden] {
         display: none;

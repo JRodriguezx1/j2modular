@@ -18,7 +18,7 @@
 
         <!-- Body -->
         <div class="j2-dialog__body">
-            <div class="flex flex-col gap-j2-4">
+            <div class="flex flex-col gap-4">
                 <!-- Step List -->
                 <ol class="j2-step-list" role="list">
                     <!-- Step 1: Inventory -->
@@ -28,7 +28,7 @@
 
                         <div class="j2-step-list__content">
 
-                            <section class="j2-field-panel j2-field-panel--compact" data-tone="primary" aria-labelledby="j2InventoryTitle">
+                            <section class="j2-field-panel j2-field-panel--compressed" data-tone="primary" aria-labelledby="j2InventoryTitle">
                                 <header class="j2-field-panel__header">
                                     <span class="j2-icon-box j2-icon-box--sm" data-tone="primary" aria-hidden="true">
                                         <i class="fa-solid fa-boxes-stacked"></i>
@@ -46,21 +46,14 @@
                                             ¿Desea devolver los productos al inventario?
                                         </span>
 
-                                        <div class="j2-segmented" role="radiogroup" aria-labelledby="j2ReturnStockLabel">
+                                        <div class="j2-segmented j2-segmented--sm" role="radiogroup" aria-labelledby="j2ReturnStockLabel">
                                             <label class="j2-segmented__option">
                                                 <input type="radio" name="devolverInventario" value="1" class="j2-segmented__input">
-                                                <span class="j2-segmented__text">
-                                                    <i class="fa-solid fa-check j2-segmented__icon" aria-hidden="true"></i>
-                                                    Sí
-                                                </span>
+                                                <span class="j2-segmented__text">Sí</span>
                                             </label>
-
                                             <label class="j2-segmented__option">
                                                 <input type="radio" name="devolverInventario" value="0" class="j2-segmented__input" checked>
-                                                <span class="j2-segmented__text">
-                                                    <i class="fa-solid fa-check j2-segmented__icon" aria-hidden="true"></i>
-                                                    No
-                                                </span>
+                                                <span class="j2-segmented__text">No</span>
                                             </label>
                                         </div>
 
@@ -75,7 +68,7 @@
                     <li class="j2-step-list__item" data-tone="neutral">
                         <span class="j2-step-list__marker" aria-hidden="true"></span>
                         <div class="j2-step-list__content">
-                            <div class="j2-field-panel j2-field-panel--compact">
+                            <div class="j2-field-panel j2-field-panel--compressed">
 
                                 <header class="j2-field-panel__header">
                                     <span class="j2-icon-box j2-icon-box--sm" data-tone="neutral" aria-hidden="true">
@@ -96,13 +89,12 @@
                     <li class="j2-step-list__item" data-tone="danger">
                         <span class="j2-step-list__marker" aria-hidden="true"></span>
                         <div class="j2-step-list__content">
-                            <div class="j2-field-panel j2-field-panel--compact" data-tone="danger">
+                            <div class="j2-field-panel j2-field-panel--compressed" data-tone="danger">
 
                                 <header class="j2-field-panel__header">
                                     <span class="j2-icon-box j2-icon-box--sm" data-tone="danger" aria-hidden="true">
                                         <i class="fa-solid fa-lock"></i>
                                     </span>
-
                                     <label for="inputEliminarClave" class="j2-field-panel__title">
                                         Confirmación de seguridad
                                     </label>
@@ -119,7 +111,7 @@
                                                     id="inputEliminarClave"
                                                     name="clave"
                                                     type="password"
-                                                    class="j2-input j2-input--rose"
+                                                    class="j2-input j2-input--rose j2-input--sm"
                                                     placeholder="Ingrese la clave"
                                                     aria-describedby="j2VoidAuthorizationHelp mensajeAnulacion"
                                                     required
@@ -137,8 +129,8 @@
                 </ol>
 
                 <!-- Product summary -->
-                <div id="productsInv" class="flex flex-col gap-j2-3">
-                    <div class="j2-context-card j2-context-card--compact">
+                <div id="productsInv" class="flex flex-col gap-3">
+                    <div class="j2-context-card j2-context-card--compressed">
                         <span class="j2-icon-box j2-icon-box--sm" data-tone="neutral" aria-hidden="true">
                             <i class="fa-solid fa-box"></i>
                         </span>
@@ -150,7 +142,7 @@
                     </div>
 
                     <!-- Quantity -->
-                    <div class="flex items-center justify-center gap-j2-3">
+                    <div class="flex items-center justify-center gap-3">
                         <label for="cantidadAnulacion" class="j2-field__label">Cantidad a anular:</label>
                         <div class="w-j2-12 min-w-[8rem]">
                             <input
@@ -170,10 +162,10 @@
 
         <!-- Footer -->
         <footer class="j2-dialog__footer grid grid-cols-2 gap-j2-3">
-            <button type="button" class="noeliminar j2-btn j2-btn--secondary j2-btn--lg j2-btn--rounded-xl" data-void-close>
+            <button type="button" class="noeliminar j2-btn j2-btn--secondary j2-btn--sm j2-btn--rounded-xl" data-void-close>
                 Cancelar
             </button>
-            <button id="btnConfirmarAnulacion" type="submit" class="sieliminar j2-btn j2-btn--danger j2-btn--lg j2-btn--rounded-xl">
+            <button id="btnConfirmarAnulacion" type="submit" class="sieliminar j2-btn j2-btn--danger j2-btn--sm j2-btn--rounded-xl">
                 <i class="fa-solid fa-trash-can j2-btn__icon" aria-hidden="true"></i>
                 Confirmar
             </button>

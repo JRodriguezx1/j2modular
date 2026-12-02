@@ -74,6 +74,11 @@
         --j2-panel-gap: var(--j2-space-2);
     }
 
+    &--compressed {
+        --j2-panel-padding: var(--j2-space-2) var(--j2-space-3);
+        --j2-panel-gap: 0;
+    }
+
     &[hidden] {
         display: none;
     }
