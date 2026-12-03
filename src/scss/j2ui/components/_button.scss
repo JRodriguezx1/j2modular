@@ -200,6 +200,16 @@
             outline-color: Highlight;
         }
     }
+
+
+    // Selectable button
+    &--selectable[aria-pressed="true"] {
+        --j2-btn-bg: var(--j2-color-primary);
+        --j2-btn-fg: var(--j2-color-surface);
+        --j2-btn-border: var(--j2-color-primary);
+        --j2-btn-hover-bg: var(--j2-color-primary-hover);
+        --j2-btn-active-bg: var(--j2-color-primary-active);
+    }
 }
 
 

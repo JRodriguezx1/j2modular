@@ -218,7 +218,7 @@
               <div>
                 <div class="flex items-center justify-between">
                   <h3 class="text-xl font-bold text-slate-900">Cuenta de la mesa</h3>
-                  <div class="flex size-12 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-500 hover:bg-emerald-100 cursor-pointer">
+                  <div id="btnpropina" class="flex size-12 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-500 hover:bg-emerald-100 cursor-pointer">
                     <i class="fa-brands fa-gratipay text-3xl"></i>
                   </div>
                 </div>
@@ -380,5 +380,7 @@
 <?php //include __DIR__. "/../../shared/modalEliminarItem.php"; ?>
 <!-- MODAL ELMINAR ITEM -->
 <?php include __DIR__. "/../../shared/modalAnularConsumo.php"; ?>
-<!-- MODAL ELMINAR ITEM -->
+<!-- MODAL CONFIRMAR -->
 <?php include __DIR__. "/../../shared/modalConfirmar.php"; ?>
+<!-- MODAL CONFIRMAR -->
+<?php include __DIR__. "/../../shared/modalPropina.php"; ?>

@@ -1,0 +1,46 @@
+// ========================================
+// J2 UI — Stat
+// ========================================
+
+.j2-stat {
+    --j2-stat-value-fg: var(--j2-color-text);
+    --j2-stat-value-size: var(--j2-font-title-size);
+    display: flex;
+    flex-direction: column;
+    gap: var(--j2-space-1);
+    min-width: 0;
+    margin: 0;
+    &__label {
+        margin: 0;
+        color: var(--j2-color-text-secondary);
+        font-size: var(--j2-font-label-size);
+        font-weight: var(--j2-font-label-weight);
+        line-height: var(--j2-font-label-line-height);
+
+    }
+
+    &__value {
+        margin: 0;
+        color: var(--j2-stat-value-fg);
+        font-size: var(--j2-stat-value-size);
+        font-weight: var(--j2-font-display-weight);
+        line-height: var(--j2-font-title-line-height);
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+    }
+
+    &--sm {
+        --j2-stat-value-size: var(--j2-font-subtitle-size);
+    }
+
+    &--lg {
+        --j2-stat-value-size: var(--j2-font-headline-size);
+    }
+
+    @each $tone in primary, success, warning, danger, info {
+        &[data-tone="#{$tone}"] {
+            --j2-stat-value-fg: var(--j2-color-#{$tone});
+        }
+    }
+
+}

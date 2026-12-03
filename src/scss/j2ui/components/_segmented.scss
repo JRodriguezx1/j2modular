@@ -52,6 +52,9 @@
         line-height: 1;
         visibility: hidden;
     }
+    &__icon--always {
+        visibility: visible;
+    }
 
     &__input:checked + &__text > &__icon {
         visibility: visible;

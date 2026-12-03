@@ -1,0 +1,90 @@
+// ========================================
+// J2 UI — Summary Bar
+// ========================================
+
+.j2-summary-bar {
+    --j2-summary-bg: var(--j2-color-surface-soft);
+    --j2-summary-border: var(--j2-color-border);
+    --j2-summary-fg: var(--j2-color-text);
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--j2-space-3);
+    padding: var(--j2-space-4);
+    min-width: 0;
+    background: var(--j2-summary-bg);
+    border: 1px solid var(--j2-summary-border);
+    border-radius: var(--j2-radius-xl);
+
+    &__content {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        flex: 1 1 auto;
+        gap: var(--j2-space-2);
+        min-width: 0;
+    }
+
+    &__icon {
+        flex: none;
+        color: var(--j2-summary-fg);
+        font-size: 2rem;
+    }
+
+    &__label {
+        color: var(--j2-color-text);
+        font-size: var(--j2-font-body-size);
+        font-weight: var(--j2-font-label-weight);
+    }
+
+    &__value {
+        color: var(--j2-summary-fg);
+        font-size: var(--j2-font-headline-size);
+        font-weight: var(--j2-font-display-weight);
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--j2-space-2);
+    }
+
+    &[data-tone="success"] {
+        --j2-summary-bg: var(--j2-color-success-soft);
+        --j2-summary-border: var(--j2-color-success-tint);
+        --j2-summary-fg: var(--j2-color-success);
+    }
+
+    &[data-tone="primary"] {
+        --j2-summary-bg: var(--j2-color-primary-soft);
+        --j2-summary-border: var(--j2-color-primary-tint);
+        --j2-summary-fg: var(--j2-color-primary-hover);
+    }
+
+    &[hidden] {
+        display: none;
+    }
+
+    &--divided {
+        > .j2-summary-bar__actions {
+            border-inline-start:
+                1px solid var(--j2-summary-border);
+            padding-inline-start: var(--j2-space-4);
+        }
+
+        @media (max-width: 480px) {
+            > .j2-summary-bar__actions {
+                flex-basis: 100%;
+                border-inline-start: 0;
+                border-top: 1px solid var(--j2-summary-border);
+                padding-inline-start: 0;
+                padding-top: var(--j2-space-2);
+            }
+        }
+    }
+
+}

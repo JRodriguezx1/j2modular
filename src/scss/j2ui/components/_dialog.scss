@@ -221,4 +221,91 @@
             overflow: visible;
         }
     }
+
+
+    // ========================================
+    // Split layout
+    // ========================================
+    &--split {
+        --j2-dialog-aside-width: 27%;
+        --j2-dialog-header-bg: var(--j2-color-surface);
+        --j2-dialog-footer-bg: var(--j2-color-surface);
+        > .j2-dialog__layout {
+            display: grid;
+            grid-template-columns: var(--j2-dialog-aside-width) minmax(0, 1fr);
+            overflow-y: auto;
+        }
+        .j2-dialog__header {
+            border-bottom: 0;
+        }
+        .j2-dialog__footer {
+            border-top: 0;
+        }
+    }
+
+    // Aside
+    &__aside {
+        --j2-dialog-aside-bg: var(--j2-color-surface-soft);
+        --j2-dialog-aside-fg: var(--j2-color-text-secondary);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: var(--j2-space-4);
+        padding: var(--j2-space-6);
+        min-width: 0;
+        background: var(--j2-dialog-aside-bg);
+        color: var(--j2-dialog-aside-fg);
+        text-align: center;
+        border-inline-end: 1px solid var(--j2-color-border);
+        &[data-tone="success"] {
+            --j2-dialog-aside-bg: var(--j2-color-success-soft);
+            --j2-dialog-aside-fg: var(--j2-color-success);
+        }
+        &[data-tone="primary"] {
+            --j2-dialog-aside-bg: var(--j2-color-primary-soft);
+            --j2-dialog-aside-fg: var(--j2-color-primary);
+        }
+
+    }
+
+    // Illustration
+
+    &__illustration {
+        display: grid;
+        place-items: center;
+        width: 100%;
+        max-width: 12rem;
+        color: var(--j2-dialog-aside-fg);
+        > svg, > img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+    }
+
+    // Main area
+    &__main {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 0;
+    }
+
+    // Responsive split layout
+    @media (max-width: 680px) {
+        &--split > &__layout {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        &__aside {
+            gap: var(--j2-space-2);
+            padding: var(--j2-space-4);
+            border-inline-end: 0;
+            border-bottom: 1px solid var(--j2-color-border);
+        }
+        &__illustration {
+            max-width: 5.6rem;
+        }
+
+    }
 }

@@ -18,6 +18,7 @@ import { registerProcesarPagoEvents } from './eventos/ProcesarPagoEvent';
 import { updateTableCards } from './tableCards';
 import type { payData } from './orderApi';
 import { closeOpcionesPopover, registerOrdenEvents } from './eventos/ordenEvents';
+import { asignarpropinaEvent } from './eventos/propinaEvent';
 
 let drawer: HTMLElement;
 let overlay: HTMLElement;
@@ -437,6 +438,7 @@ export function initOrderWorkspace(): void{
     
     registeraddclienteEvents(getActiveClient, () => requestVersion);  //para abrir modal de clientes y seleccionar.
     asignarClienteDianEvent(getActiveClientDian, () => requestVersion);
+    asignarpropinaEvent();
     orderEvents = registrarProcesarOrdenEvent(getActiveOrder, () => requestVersion, isSavingOrder, setSavingOrder, confirmFirstOrder, refreshConfirmedOrderCart);
     registerProcesarPagoEvents(getEditableOrder, setSavingOrder, finishPaidAccount);
     

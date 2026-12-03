@@ -20,7 +20,7 @@
         <div class="j2-dialog__body">
             <div class="flex flex-col gap-4">
                 <!-- Step List -->
-                <ol class="j2-step-list" role="list">
+                <ol class="j2-step-list j2-step-list--spaceH-3" role="list">
                     <!-- Step 1: Inventory -->
                     <li class="j2-step-list__item"
                         data-tone="primary">
@@ -78,7 +78,7 @@
                                 </header>
 
                                 <div class="j2-field-panel__body">
-                                    <textarea id="observacionEliminacion" name="observacionEliminacion" class="j2-textarea" data-font-size="subtitle" rows="3" placeholder="Indique el motivo por el cual se anula el consumo." required></textarea>
+                                    <textarea id="observacionEliminacion" name="observacionEliminacion" class="j2-textarea j2-textarea--sm" data-font-size="label" rows="3" placeholder="Indique el motivo por el cual se anula el consumo." required></textarea>
                                 </div>
 
                             </div>
@@ -112,6 +112,7 @@
                                                     name="clave"
                                                     type="password"
                                                     class="j2-input j2-input--rose j2-input--sm"
+                                                    data-font-size="caption"
                                                     placeholder="Ingrese la clave"
                                                     aria-describedby="j2VoidAuthorizationHelp mensajeAnulacion"
                                                     required
@@ -135,27 +136,30 @@
                             <i class="fa-solid fa-box"></i>
                         </span>
 
-                        <div class="j2-context-card__content">
+                        <div class="j2-context-card__content !gap-0">
                             <p class="j2-context-card__meta"> Consumo seleccionado </p>
-                            <p id="productoNombreId" class="j2-context-card__subject">Bi-Pro Vainilla 5kg</p>
+                            <div class="w-full">
+                                <p id="productoNombreId" class="j2-context-card__subject">Bi-Pro Vainilla 5kg</p>
+                                <!-- Quantity -->
+                                <div class="flex items-center justify-center gap-3">
+                                    <label for="cantidadAnulacion" class="j2-field__label">Cantidad a anular:</label>
+                                    <div class="w-j2-12 min-w-[8rem]">
+                                        <input
+                                            id="productoQtyId"
+                                            type="number"
+                                            inputmode="decimal"
+                                            class="j2-input j2-input--sm text-center"
+                                            min="0.01"
+                                            step="0.01" 
+                                            required
+                                        >
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Quantity -->
-                    <div class="flex items-center justify-center gap-3">
-                        <label for="cantidadAnulacion" class="j2-field__label">Cantidad a anular:</label>
-                        <div class="w-j2-12 min-w-[8rem]">
-                            <input
-                                id="productoQtyId"
-                                type="number"
-                                inputmode="decimal"
-                                class="j2-input j2-input--sm text-center"
-                                min="0.01"
-                                step="0.01" 
-                                required
-                            >
-                        </div>
-                    </div>
+                    
                 </div>
             </div>
         </div>
