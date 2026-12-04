@@ -7,7 +7,7 @@
         =================================== -->
         <div class="j2-dialog__aside" data-tone="success">
             <div class="j2-dialog__illustration" aria-hidden="true">
-                <img src="/build/img/restaurant/tip-jar.svg" alt="">
+                <img src="/build/img/tip-jar.svg" alt="">
             </div>
             <div class="flex flex-col gap-j2-2">
                 <h2 id="j2TipTitle" class="j2-dialog__title"> Ajustar propina</h2>

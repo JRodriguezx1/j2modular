@@ -301,6 +301,10 @@
                 <span id="accountPanelPendingAmount" class="font-semibold">$0</span>
               </div>
               <div class="flex justify-between text-slate-600">
+                <span>Propina</span>
+                <span id="accountPanelPropina" class="font-semibold">—</span>
+              </div>
+              <div class="flex justify-between text-slate-600">
                 <span>Descuento</span>
                 <span id="accountPanelDiscount" class="font-semibold">—</span>
               </div>
