@@ -52,6 +52,7 @@ class inventarioService {
                 $stockminimo = $fila[10];
                 $precio_compra = $fila[11];
                 $precio_venta  = $fila[12];
+                $habilitarventa = $fila[13];
             
                 if(isset($id))$idsExcel[] = $id;
 
@@ -87,6 +88,7 @@ class inventarioService {
                 //$producto->fecha_ingreso = '';
                 $producto->estado = 1;
                 $producto->visible = 1;
+                $producto->habilitarventa = $habilitarventa;
 
                 $rows[] = $producto;
             }
@@ -112,7 +114,7 @@ class inventarioService {
                     if($idReal != null){  //actualizar
                         $upsertProductos[] = $value;
                         //stockporsucursal
-                        $rowsStock[] = "($idReal, $idsucursal, $value->stock, 0, 0, 0, 1)";
+                        $rowsStock[] = "($idReal, $idsucursal, $value->stock, 0, 0, 1, $value->habilitarventa)";
                     }else{  //insertar
                         $value->fecha_ingreso = date('Y-m-d H:i:s');
                         $insertProductos[] = $value;
@@ -135,11 +137,11 @@ class inventarioService {
                         foreach($sucursales as $index => $value){
                             // Sucursal actual → stock Excel
                             if ($value->id == $idsucursal) {
-                                $rowsStock[] = "($idproducto, $idsucursal, $val->stock, 0, 0, 0, 1)";
+                                $rowsStock[] = "($idproducto, $idsucursal, $val->stock, 0, 0, 1, $val->habilitarventa)";
                                 
                             } else {
                                 // Otras sucursales → stock = 0
-                                $rowsStock[] = "($idproducto, $value->id, 0, 0, 0, 0, 1)";
+                                $rowsStock[] = "($idproducto, $value->id, 0, 0, 1, $val->habilitarventa)";
                             }
                         }
                     }
@@ -168,11 +170,11 @@ class inventarioService {
                 //Traer todos los productos del stockporsucursal que se va a actualizar su stock
                 $returnProductos = stockproductossucursal::IN_Where('productoid', array_keys($mapId), ['sucursalid', $idsucursal]);
 
-                //STOCK POR SUCURSAL
+                //STOCK POR SUCURSAL, INSERTA DE LO CONTRARIO ACTUALIZA
                 if (!empty($rowsStock)) {
                     $sqlStock = "INSERT INTO stockproductossucursal (productoid, sucursalid, stock, stockminimo, stockaux, promediostock, habilitarventa)
                     VALUES " . implode(",", $rowsStock) . 
-                    "ON DUPLICATE KEY UPDATE stock = VALUES(stock)";
+                    "ON DUPLICATE KEY UPDATE stock = VALUES(stock), stockminimo = VALUES(stockminimo), habilitarventa = VALUES(habilitarventa);";
                     $k = stockproductossucursal::actualizarLibre($sqlStock);
                 }
                 

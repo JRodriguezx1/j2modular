@@ -120,6 +120,11 @@
         --j2-btn-hover: var(--j2-color-success-hover);
         --j2-btn-active: var(--j2-color-success-active);
     }
+    &--accept {
+        --j2-btn-bg: var(--j2-color-success-icon);
+        --j2-btn-hover: var(--j2-color-success);
+        --j2-btn-active: var(--j2-color-success-active);
+    }
     &--danger {
         --j2-btn-bg: var(--j2-color-danger);
         --j2-btn-hover: var(--j2-color-danger-hover);

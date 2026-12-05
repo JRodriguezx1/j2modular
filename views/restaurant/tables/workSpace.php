@@ -58,21 +58,22 @@
           <!-- Cabecera catálogo -->
           <div class="shrink-0 border-b border-slate-100 p-4">
             <div class="flex items-center justify-between">
-              <div>
-                <h3 class="text-xl font-bold text-slate-900">Catálogo de productos</h3>
-                <p class="mt-0.5 text-base text-slate-500">Selecciona productos para la mesa</p>
+              <div class="flex items-center gap-4 mb-4">
+                <span class="j2-icon-box j2-icon-box--sm" data-tone="primary" aria-hidden="true">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </span>
+                <div>
+                  <h3 class="text-2xl font-bold text-slate-900">Catálogo de productos</h3>
+                  <p class="m-0 text-base text-slate-500">Selecciona productos para la mesa</p>
+                </div>
               </div>
-              <span id="catalogProductCount" class="rounded-lg bg-slate-100 px-2.5 py-1 text-base font-medium text-slate-600">Cargando...</span>
+              <span id="catalogProductCount" class="j2-badge j2-badge--sm" data-tone="primary">Cargando...</span>
             </div>
 
             <!-- Buscar -->
-            <div class="relative mt-4">
-              <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[20px] text-slate-400">search</span>
-              <input
-                id="searchItem"
-                type="search"
-                placeholder="Buscar por nombre o código..."
-                class="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:ring-2 focus:ring-indigo-100">
+            <div class="j2-field__control">
+              <i class="fa-brands fa-sistrix j2-field__icon"></i>
+              <input id="searchItem" type="search" placeholder="Buscar por nombre o código..." class="j2-input j2-input--sm">
             </div>
 
             <!-- Categorías -->
@@ -83,15 +84,15 @@
             <div class="mb-3 flex items-center justify-between">
               <p id="catalogProductStatus" class="text-base font-medium text-slate-500">Cargando productos...</p>
               <div class="flex items-center gap-2">
-                <button id="consumidorFinal" type="button" class="btnApp btnApp--gradient-green-blue btnApp--md">
+                <button id="consumidorFinal" type="button" class="j2-btn j2-btn--xs j2-btn--rounded-xl j2-btn--accept">
                   <span class="material-symbols-outlined text-2xl">person</span>
                   DIAN
                 </button>
-                <button id="otrosProducts" type="button" class="btnApp btnApp--gradient-purple-blue btnApp--md">
+                <button id="otrosProducts" type="button" class="j2-btn j2-btn--xs j2-btn--rounded-xl j2-btn--primary">
                   <span class="material-symbols-outlined text-2xl">tune</span>
                   Otros
                 </button>
-                <button id="masOpciones" type="button" class="btnApp btnApp--gradient-pink-orange btnApp--md">
+                <button id="masOpciones" type="button" class="j2-btn j2-btn--xs j2-btn--rounded-xl j2-btn--rose">
                   <span class="material-symbols-outlined text-2xl">tune</span>
                   Mas..
                 </button>

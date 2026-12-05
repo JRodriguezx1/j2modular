@@ -486,7 +486,7 @@ async function cargaCategorias(){
             type="button"
             data-categoria-id="all"
             aria-pressed="true"
-            class="btncateogira shrink-0 rounded-lg border border-indigo-600 bg-indigo-600 px-3 py-2 font-medium text-white">
+            class="btncateogira shrink-0 rounded-2xl border border-indigo-600 bg-indigo-600 px-4 py-3 font-medium text-white">
             Todas
         </button>
         ${categorias.map(c => `
@@ -494,7 +494,7 @@ async function cargaCategorias(){
                 type="button"
                 data-categoria-id="${escapeCreateDOMHtml(c.id)}"
                 aria-pressed="false"
-                class="btncateogira shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-2 font-medium text-slate-600 hover:bg-slate-50">
+                class="btncateogira shrink-0 rounded-2xl border border-slate-200 bg-white px-4 py-3 font-medium text-slate-600 hover:bg-slate-50">
                 ${escapeCreateDOMHtml(c.nombre)}
             </button>
         `).join('')}
